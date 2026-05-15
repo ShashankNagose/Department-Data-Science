@@ -1,0 +1,503 @@
+/* assets/css/style.css */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --dark-color: #343a40;
+    --light-color: #ffffff;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --grey-color: #f8f9fa;
+    --blue-variant: #0056b3;
+    --body-bg: #e8e8e8;
+}
+
+/* Global box-sizing and font */
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Times New Roman', serif;
+}
+
+/* Light Theme */
+.light-theme {
+    background-color: white;
+    color: var(--dark-color);
+}
+
+.light-theme .card {
+    background-color: var(--light-color);
+    border-color: var(--grey-color);
+    color: var(--dark-color);
+}
+
+.light-theme .card-header {
+    background-color: var(--grey-color);
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.light-theme .table {
+    color: var(--dark-color);
+}
+
+.light-theme .table th,
+.light-theme .table td {
+    border-color: var(--secondary-color);
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+}
+
+/* Container */
+.container {
+    /* reduce heavy horizontal padding to avoid horizontal overflow at 100% zoom */
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+/* restore larger horizontal padding on wide screens */
+@media (min-width: 1200px) {
+    .container {
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    color: var(--dark-color);
+    padding: 5rem 0;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
+}
+
+/* Cards */
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 1.5rem;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    /* prevent inner content from escaping the card bounds */
+    overflow: hidden;
+}
+
+/* Increase horizontal space inside faculty cards by adjusting internal column proportions.
+   This makes the left avatar column slightly wider and gives text more room without
+   changing the outer grid (col- classes). */
+.card .row.g-0 > .col-md-4 {
+    flex: 0 0 40%;
+    max-width: 40%;
+}
+.card .row.g-0 > .col-md-8 {
+    flex: 0 0 60%;
+    max-width: 60%;
+}
+
+@media (min-width: 1200px) {
+    /* on very wide screens give a bit more room to text */
+    .card .row.g-0 > .col-md-4 {
+        flex: 0 0 38%;
+        max-width: 38%;
+    }
+    .card .row.g-0 > .col-md-8 {
+        flex: 0 0 62%;
+        max-width: 62%;
+    }
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(0, 123, 255, 0.8), 0 0 40px rgba(0, 123, 255, 0.4);
+}
+
+/* Buttons */
+.btn {
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--blue-variant);
+    border-color: var(--blue-variant);
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 123, 255, 0.6);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Faculty Cards */
+.faculty-card {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+
+/* Avatar wrapper provides robust circular cropping unaffected by external img rules */
+.faculty-avatar {
+    /* Fixed avatar size for consistent visuals */
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: none; /* no colored ring */
+    margin: 0 1rem 0 0; /* left-align with a right gap to separate from text */
+    transition: all 0.3s;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    display: block;
+}
+
+/* On small screens center the avatar above the text */
+@media (max-width: 767px) {
+    .faculty-avatar {
+        margin: 0 auto 1rem;
+    }
+}
+
+.faculty-avatar img,
+.faculty-avatar .faculty-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    box-shadow: none !important;
+    max-width: none !important;
+}
+
+/* keep .faculty-img as a helper in case it's used elsewhere */
+.faculty-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* make all images responsive inside card layouts */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.faculty-card:hover .faculty-img {
+    transform: scale(1.05);
+    box-shadow: none !important;
+}
+
+/* Responsive avatar sizes */
+@media (max-width: 576px) {
+    .faculty-avatar {
+        width: 120px;
+        height: 120px;
+        margin-right: 0.75rem;
+    }
+}
+
+/* Course Cards */
+.course-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card .card-text {
+    flex-grow: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Glowing Headings */
+h1, h2, h3 {
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Links */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+a:hover {
+    color: var(--blue-variant);
+    text-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .hero {
+        padding: 3rem 0;
+    }
+    
+    .faculty-img {
+        /* when inside avatar wrapper the avatar rules will scale, but for safety ensure img stays fluid */
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .faculty-img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Hover Effects */
+.hover-glow {
+    transition: all 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.7);
+}
+
+/* Homepage carousel sizing: keep slides at a fixed small height and crop via object-fit */
+.homepage-carousel {
+    overflow: hidden;
+}
+.homepage-carousel .carousel-item img {
+    width: 100%;
+    height: 300px; /* fixed height on desktop */
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 576px) {
+    .homepage-carousel .carousel-item img {
+        height: 180px; /* smaller on mobile */
+    }
+}
+
+/* Continuous horizontal slideshow (seamless, duplicated track) */
+.slideshow-scroll {
+    overflow: hidden;
+    --slide-gap: 16px;
+    padding: 0.5rem 0;
+}
+.slideshow-scroll .scroll-track {
+    display: flex;
+    gap: var(--slide-gap);
+    align-items: center;
+    /* animation moves the full width of one set (50%) when duplicated */
+    animation-name: scroll-left;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-duration: 20s; /* default - overridden by inline style */
+    animation-play-state: running;
+    will-change: transform;
+    white-space: nowrap;
+}
+.slideshow-scroll .slide-item {
+    flex: 0 0 auto;
+    width: 360px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+.slideshow-scroll .slide-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+.slideshow-scroll .slide-caption {
+    padding: 0.5rem 0.75rem;
+    font-weight: 600;
+}
+
+@keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (max-width: 992px) {
+    .slideshow-scroll .slide-item { width: 300px; }
+    .slideshow-scroll .slide-item img { height: 180px; }
+}
+
+@media (max-width: 576px) {
+    .slideshow-scroll .slide-item { width: 220px; }
+    .slideshow-scroll .slide-item img { height: 130px; }
+}
+
+/* Override: formal light theme tweaks — header/footer white, body neutral grey */
+body {
+    background: var(--body-bg) !important; /* neutral grey */
+    background-image: none !important;
+    animation: none !important;
+    color: var(--dark-color) !important;
+}
+
+/* Navbar/header clean white */
+.navbar,
+.navbar-light,
+.navbar.navbar-light.bg-light {
+    background: var(--light-color) !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: var(--dark-color) !important;
+}
+.navbar .nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Footer white */
+.footer {
+    background: var(--light-color) !important;
+    color: var(--dark-color) !important;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+.footer a { color: var(--dark-color) !important; }
+
+/* Ensure cards and containers still have the intended light backgrounds */
+.card, .light-theme .card {
+    background: var(--light-color) !important;
+}
+
+
+/* Table Styling */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Form Styling */
+.form-control {
+    border-radius: 5px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+.form-control:focus {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+/* Footer */
+.footer {
+    padding: 3rem 0 1.5rem;
+    background-color: var(--grey-color);
+}
+
+.footer a {
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+.social-links a {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background: rgba(0, 123, 255, 0.1);
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: all 0.3s;
+}
+
+.social-links a:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+}
+
+/* Admin Panel */
+.sidebar {
+    min-height: calc(100vh - 56px);
+    background-color: var(--grey-color);
+    padding: 20px 0;
+}
+
+.sidebar .nav-link {
+    color: var(--dark-color);
+    padding: 10px 20px;
+    margin: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(0, 123, 255, 0.2);
+    color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.4);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+}
+
+.dashboard-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
